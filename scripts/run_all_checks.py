@@ -1,4 +1,4 @@
-"""Run every proof script, one after another, and print a short summary.
+"""Run every test script, one after another, and print a short summary.
 
 Run it with:  python -m scripts.run_all_checks
 It takes about one to two minutes. The exit code is 0 only if every check passed.
@@ -10,10 +10,10 @@ import time
 
 CHECKS = [
     ("Schema built from the migrations", "scripts.check_migrations"),
-    ("Quota boundary, 429 and 402 (Probe 2)", "scripts.check_quota"),
-    ("Idempotent metering (Probe 1)", "scripts.check_idempotency"),
-    ("Pricing rules and /usage (Probe 5)", "scripts.check_pricing"),
-    ("Stripe checkout and webhooks (Probes 3, 4)", "scripts.check_stripe"),
+    ("Quota boundary, 429 and 402", "scripts.check_quota"),
+    ("Idempotent metering", "scripts.check_idempotency"),
+    ("Pricing rules and /usage", "scripts.check_pricing"),
+    ("Stripe checkout and webhooks", "scripts.check_stripe"),
     ("Background job: retries and alert", "scripts.check_cleanup"),
 ]
 
@@ -36,7 +36,7 @@ def run_one(module: str):
 
 
 def main() -> int:
-    print(f"Running {len(CHECKS)} proof scripts, one after another...", flush=True)
+    print(f"Running {len(CHECKS)} test scripts, one after another...", flush=True)
     total_passed = 0
     problems = []
     for title, module in CHECKS:

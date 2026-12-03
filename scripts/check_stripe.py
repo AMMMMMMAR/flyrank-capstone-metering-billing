@@ -1,4 +1,4 @@
-"""Proof for Probes 3 and 4: Checkout upgrades a tenant, and webhooks are safe.
+"""Tests for Stripe checkout and webhooks: Checkout upgrades a tenant, and webhooks are safe.
 
 Uses a temporary database (stripe_check.db). It NEVER calls Stripe: the checkout call is
 replaced by a fake, and the webhook events are signed here the same way Stripe signs them.
@@ -160,7 +160,7 @@ def main():
         db.commit()
 
     with TestClient(app) as client:
-        print("--- Probe 3: Checkout flips the tenant Free -> Pro ---")
+        print("--- Checkout flips the tenant Free -> Pro ---")
         r = client.post("/checkout-session")
         check("checkout without an API key returns 401", r.status_code == 401)
 
@@ -213,7 +213,7 @@ def main():
         r = client.post("/checkout-session", headers={"X-API-Key": "mk_up_full"})
         check("a Pro tenant asking for checkout again gets 409", r.status_code == 409)
 
-        print("--- Probe 4: forged and replayed webhooks ---")
+        print("--- Forged and replayed webhooks ---")
         forge_event = make_event(
             "checkout.session.completed", checkout_completed(forge_id, "forge")
         )

@@ -1,5 +1,5 @@
-"""Proof for the background-job requirement: it runs off the request path, retries with
-backoff, and raises a failure alert. Also proves that an expired idempotency key is refused.
+"""Tests for the background cleanup job: it runs off the request path, retries with
+backoff, and raises a failure alert. Also verifies that an expired idempotency key is refused.
 
 Uses a temporary database (cleanup_check.db), not your real metering.db.
 Run it with:  python -m scripts.check_cleanup

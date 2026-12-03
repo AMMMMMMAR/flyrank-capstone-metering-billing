@@ -1,4 +1,4 @@
-"""Proof for Probe 2: exact quota boundary, token boundary, 402, and the race.
+"""Tests for quota enforcement: exact quota boundary, token boundary, 402, and the race.
 
 This script uses a temporary database (quota_check.db), not your real metering.db.
 Run it with:  python -m scripts.check_quota

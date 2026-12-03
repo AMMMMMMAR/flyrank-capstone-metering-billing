@@ -1,4 +1,4 @@
-"""Proof for Probe 5: the pricing rules give exact totals, and GET /usage matches.
+"""Tests for pricing rules and GET /usage: exact totals and monthly rollup.
 
 Uses a temporary database (pricing_check.db), not your real metering.db.
 Run it with:  python -m scripts.check_pricing

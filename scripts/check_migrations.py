@@ -1,4 +1,4 @@
-"""Proof for the 'schema as migrations' requirement.
+"""Tests for Alembic database migrations.
 
 Uses a temporary database (migrations_check.db), not your real metering.db.
 Run it with:  python -m scripts.check_migrations
@@ -61,7 +61,7 @@ TENANT = (
 )
 
 cfg = Config("alembic.ini")
-cfg.attributes["configure_logger"] = False  # keep the proof output clean
+cfg.attributes["configure_logger"] = False  # keep the test output clean
 failures = []
 
 

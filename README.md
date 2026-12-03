@@ -3,9 +3,8 @@
 A small backend service that answers the three questions every SaaS product must answer:
 **How much has this customer used? What do they owe? Have they reached their plan limit?**
 
-Built for the FlyRank Backend Internship capstone with Python, FastAPI, SQLite, Alembic and
-Stripe (test mode only). Everything is free: no credit card, no real money, and no AI key
-(the token counts are simulated).
+Built with Python, FastAPI, SQLite, Alembic and Stripe (test mode only). Everything is free:
+no credit card, no real money, and no AI key (the token counts are simulated).
 
 What it does:
 
@@ -202,14 +201,13 @@ deliveries get 400); the event id is saved in the same transaction as the plan c
 receipts older than 24 hours (`RECEIPT_RETENTION_HOURS`), in batches of 500. If it fails it retries 3 times (waiting 1 s, then 2 s).
 After the last failure it writes a CRITICAL log line and a row in the `job_alerts` table. Usage events are never deleted.
 
-## Tests and proofs
+## Tests
 
 ```
-python -m scripts.run_all_checks     # 6 proof scripts, about 1 to 2 minutes, temporary databases
-python -m scripts.check_submission   # starts the system on a clean setup and probes it like a reviewer
+python -m scripts.run_all_checks     # 6 test scripts, about 1 to 2 minutes, temporary databases
 ```
 
-| Script | Proves |
+| Script | Covers |
 |---|---|
 | `check_migrations` | The migrations build exactly the schema of the models; downgrade; adopting an old database |
 | `check_quota` | Call 1,000 allowed, 1,001 gets 429 with `Retry-After`; token boundary; 402; 10 requests at once |
@@ -218,8 +216,7 @@ python -m scripts.check_submission   # starts the system on a clean setup and pr
 | `check_stripe` | Checkout flips Free to Pro; forged, missing, tampered, old webhooks get 400; replays; out-of-order events |
 | `check_cleanup` | Cleanup deletes only old receipts; retries with backoff; failure alert; runs off the request path |
 
-Every proof, with the output I got, is in `EVIDENCE.md`. `BUILDLOG.md` is my honest AI-usage log.
-`docs/design_doc.md` is the design document.
+See `docs/design_doc.md` for detailed architecture and design decisions.
 
 ## Project layout
 
@@ -234,7 +231,7 @@ app/
   services/      business layer: metering, quota, pricing, usage, stripe_sync
   jobs/          the background job and its retry/alert runner
 alembic/         database migrations
-scripts/         start, seed, proof scripts
+scripts/         start, seed, test scripts
 docs/design_doc.md
 ```
 
@@ -243,7 +240,7 @@ file, then `alembic upgrade head`. Useful commands: `alembic current`, `alembic 
 
 ## Limitations
 
-1. **SQLite only.** The migrations and tests ran on SQLite. The per-tenant lock is a Python lock, so it only protects one server process. The code also asks PostgreSQL for a row lock (`SELECT ... FOR UPDATE`), but I never tested PostgreSQL.
+1. **SQLite only.** The migrations and tests ran on SQLite. The per-tenant lock is a Python lock, so it only protects one server process. The code also asks PostgreSQL for a row lock (`SELECT ... FOR UPDATE`), though PostgreSQL has not been tested yet.
 2. **Subscription state lives on the `tenants` row** (plan, status, Stripe ids) because a tenant has one subscription and there is one paid plan. There is no separate `subscriptions` table.
 3. **One paid plan.** Any active Stripe subscription means Pro. The price id is not compared.
 4. **No invoices, proration or overage billing.** `GET /usage` is an estimate of this month's bill.
@@ -254,8 +251,3 @@ file, then `alembic upgrade head`. Useful commands: `alembic current`, `alembic 
 9. **Stripe test mode only.** Creating a checkout session is not idempotent (each call makes a new payment page).
 10. **The webhook endpoint reads the body asynchronously but uses blocking database calls.** Fine at this size.
 11. **The demo API keys are public on purpose** and only work on a database seeded with `--demo-keys`.
-
-## AI usage
-
-I built this with Claude as a mentor, step by step, and I read and ran every stage. An earlier attempt generated
-by another AI agent was discarded. See `BUILDLOG.md` for where AI helped, where it was wrong, and what I changed.

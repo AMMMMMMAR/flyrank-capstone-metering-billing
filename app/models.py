@@ -114,7 +114,7 @@ class IdempotencyRecord(Base):
 
     __table_args__ = (
         UniqueConstraint("tenant_id", "key", name="uq_idempotency_tenant_key"),
-        Index("idx_idempotency_created", "created_at"),  # for the cleanup job (later)
+        Index("idx_idempotency_created", "created_at"),  # used by the cleanup job
     )
 
 

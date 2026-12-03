@@ -1,4 +1,4 @@
-"""Proof for Probe 1: the same request twice counts once.
+"""Tests for idempotent metering: the same request twice counts once.
 
 Uses a temporary database (idem_check.db), not your real metering.db.
 Run it with:  python -m scripts.check_idempotency

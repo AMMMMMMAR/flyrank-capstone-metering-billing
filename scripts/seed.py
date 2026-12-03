@@ -31,7 +31,7 @@ TENANTS = [
 ]
 
 # PUBLIC demo keys, only for demo databases:  python -m scripts.seed --demo-keys
-# They let a reviewer copy and paste the commands from the README. Never use them for real data.
+# Convenient for local quickstart testing. Never use them for real data.
 DEMO_KEYS = {
     "alpha@example.com": "mk_demo_alpha_free_0000",
     "beta@example.com": "mk_demo_beta_pro_0000",

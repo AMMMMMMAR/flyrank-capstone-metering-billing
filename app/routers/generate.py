@@ -47,7 +47,7 @@ def generate(
     tenant: Tenant = Depends(get_current_tenant),
     db: Session = Depends(get_db),
 ):
-    """The dummy billable endpoint. Safe to retry: the same key counts once."""
+    """Simulated billable endpoint. Safe to retry: the same key counts once."""
     key = (idempotency_key or "").strip()
     if not key or len(key) > 128:
         raise HTTPException(
